@@ -350,6 +350,47 @@
       }
     ]
   },
+  "bootstrap": {
+    "metode": "bootstrap per ruas, 1.000 ulangan, seed 42",
+    "tabel": [
+      {
+        "model": "logreg",
+        "PR-AUC": 0.473,
+        "CI 2,5%": 0.424,
+        "CI 97,5%": 0.515,
+        "selisih vs persistence": 0.163,
+        "CI selisih 2,5%": 0.143,
+        "CI selisih 97,5%": 0.182
+      },
+      {
+        "model": "rf",
+        "PR-AUC": 0.467,
+        "CI 2,5%": 0.417,
+        "CI 97,5%": 0.51,
+        "selisih vs persistence": 0.156,
+        "CI selisih 2,5%": 0.137,
+        "CI selisih 97,5%": 0.174
+      },
+      {
+        "model": "hgb",
+        "PR-AUC": 0.467,
+        "CI 2,5%": 0.42,
+        "CI 97,5%": 0.509,
+        "selisih vs persistence": 0.156,
+        "CI selisih 2,5%": 0.137,
+        "CI selisih 97,5%": 0.174
+      },
+      {
+        "model": "baseline persistence",
+        "PR-AUC": 0.31,
+        "CI 2,5%": 0.269,
+        "CI 97,5%": 0.349,
+        "selisih vs persistence": NaN,
+        "CI selisih 2,5%": NaN,
+        "CI selisih 97,5%": NaN
+      }
+    ]
+  },
   "klaster": {
     "eps_km": 0.2,
     "min_samples": 50,
