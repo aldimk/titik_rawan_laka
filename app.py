@@ -69,6 +69,8 @@ AKSI = {
     "dominan saat hujan": "Rambu peringatan / Safety Campaign",
 }
 AKSI_UMUM = "Survey Titik Rawan Laka / MUKL"
+RIWAYAT = ("laka_", "bobot_", "rek_", "fisik_", "program_", "bulan_sejak")   # riwayat laka dan tindak lanjut
+KALENDER = {"lebaran_target", "nataru_target", "musim_hujan_target"}         # sama untuk semua ruas di bulan target
 GEOMETRI_AKSI = {"TIKUNGAN": "Perbaikan geometrik tikungan / rambu peringatan",
                  "TANJAKAN/TURUNAN": "Rambu peringatan / pagar pengaman jalan",
                  "PERSIMPANGAN": "Rekayasa lalu lintas (APILL) di persimpangan"}
@@ -254,16 +256,18 @@ def prediksi(_model, skor, num, cat, kal):
         Z = Z.toarray() if hasattr(Z, "toarray") else Z
         kontrib = pd.DataFrame(Z * est.coef_[0], columns=[nama_dasar(f, cat) for f in pra.get_feature_names_out()])
         kontrib = kontrib.T.groupby(level=0).sum().T.drop(columns=["nama_kanwil", "bulan_target"], errors="ignore")
-        faktor, aksi = [], []
+        faktor, aksi, riwayat = [], [], []
         for i, baris in kontrib.iterrows():
-            positif = [f"{LABEL[t]} {skor.at[i, t]}" if t in cat else LABEL.get(t, t)
-                       for t in baris[baris > 0].sort_values(ascending=False).index]
-            positif = list(dict.fromkeys(positif))
-            faktor.append(", ".join(positif[:3]))
+            urut = baris[baris > 0].sort_values(ascending=False).index
+            # alasan = faktor kondisi yang bisa ditindak; riwayat laka dan kalender bulan target dipisah
+            kondisi = [t for t in urut if not (t.startswith(RIWAYAT) or t in KALENDER)]
+            positif = list(dict.fromkeys(f"{LABEL[t]} {skor.at[i, t]}" if t in cat else LABEL.get(t, t) for t in kondisi))
+            faktor.append(", ".join(positif[:3]) or "tidak ada faktor kondisi yang menonjol")
             aksi.append(next((a for a in map(aksi_dari, positif) if a), AKSI_UMUM))
-        hasil["faktor"], hasil["aksi"] = faktor, aksi
+            riwayat.append(any(t.startswith(RIWAYAT) for t in urut[:3]))
+        hasil["faktor"], hasil["aksi"], hasil["riwayat_naik"] = faktor, aksi, riwayat
     else:
-        hasil["faktor"], hasil["aksi"] = "", AKSI_UMUM
+        hasil["faktor"], hasil["aksi"], hasil["riwayat_naik"] = "", AKSI_UMUM, False
     return hasil
 
 
@@ -284,7 +288,7 @@ KANWIL = sorted(ruas["nama_kanwil"].dropna().unique())
 uji = pd.DataFrame(metrik["test"]).set_index("model")
 
 # ================================================================ HEADER (judul + filter dalam satu baris) + TICKER
-TINGGI_C, TINGGI_D, TINGGI_E = 560, 560, 330   # tinggi panel per baris (piksel) supaya rata
+TINGGI_C, TINGGI_D, TINGGI_E = 560, 560, 420   # tinggi panel per baris (piksel) supaya rata
 with st.container(key="kepala_atas"):
     h1, h2, h3, h4, h5 = st.columns([3.6, 2.1, 2.0, 1.9, 1.5], vertical_alignment="center")
     h1.markdown('<div class="t">PETA TITIK RAWAN LAKA</div><div class="s">UC-08 · SISTEM KECERDASAN BUATAN · PRIORITAS RUAS JANUARI 2027</div>',
@@ -325,7 +329,7 @@ with st.container(key="pnl_ringkas"):
             f"Perkiraan jumlah ruas yang benar-benar melewati BKA Jan 2027: <b style='color:{TEKS}'>{p['prob'].sum():.0f}</b> ruas.")
 
 # ================================================================ BARIS 2: KLASTER (peta + daftar titik rawan) dan PREDIKSI
-c1, c2, c3 = st.columns([5.6, 3.0, 3.4])
+c1, c2, c3 = st.columns([5.0, 2.6, 4.4])
 with c1:
     with st.container(key="pnl_peta", height=TINGGI_C, border=False):
         kepala(2, "Peta titik rawan dan risiko ruas", "klik titik merah untuk melihat detail di panel 6")
@@ -394,14 +398,18 @@ with c2:
         catatan("Titik rawan = klaster DBSCAN (haversine) dari kejadian laka periode latih.")
 with c3:
     with st.container(key="pnl_prior", height=TINGGI_C, border=False):
-        kepala(4, "Prediksi: prioritas ruas Jan 2027", f"Top-{k} · {nama_wil.lower()}")
-        def warna_rk(i):
-            return MERAH if i <= 5 else ORANYE if i <= 15 else "#2a6f97"
-        st.markdown(f'<div class="lst" style="max-height:{TINGGI_C - 150}px">' + "".join(
-            f'<div class="row"><span class="rk" style="background:{warna_rk(int(getattr(r, kol_rank)))}">P{int(getattr(r, kol_rank))}</span>'
-            f'<div class="nm">{html.escape(r.nama_ruas)}<small>{r.kode_ruas} · {html.escape(str(r.kab_kota).title())}</small></div>'
-            f'<div class="pb">{r.prob:.0%}<span class="bar"><i style="width:{100 * r.prob:.0f}%;background:{warna_peluang(r.prob)}"></i></span></div></div>'
-            for r in top.itertuples()) + "</div>", unsafe_allow_html=True)
+        kepala(4, "Prediksi: prioritas ruas Jan 2027", f"Top-{k} · {nama_wil.lower()} · klik judul kolom untuk mengurutkan")
+        tabel_p = top[[kol_rank, "nama_ruas", "prob", "faktor", "aksi", "kab_kota", "bobot_2026"]].rename(columns={
+            kol_rank: "P", "nama_ruas": "Ruas", "prob": "Peluang", "faktor": "Alasan (faktor kondisi)",
+            "aksi": "Saran action plan", "kab_kota": "Kab/kota", "bobot_2026": "Bobot 2026"})
+        tabel_p["Kab/kota"] = tabel_p["Kab/kota"].str.title()
+        st.dataframe(tabel_p, hide_index=True, width="stretch", height=TINGGI_C - 150,
+                     column_config={"P": st.column_config.NumberColumn(width="small"),
+                                    "Ruas": st.column_config.TextColumn(width="medium", pinned=True),
+                                    "Peluang": st.column_config.ProgressColumn(format="%.2f", min_value=0, max_value=1, width="small"),
+                                    "Bobot 2026": st.column_config.NumberColumn(format="%d", width="small"),
+                                    "Alasan (faktor kondisi)": st.column_config.TextColumn(width="large", help="Faktor kondisi dengan kontribusi model terbesar, di luar riwayat laka"),
+                                    "Saran action plan": st.column_config.TextColumn(width="medium")})
         unduh = top[[kol_rank, "kode_ruas", "nama_ruas", "nama_kanwil", "kab_kota", "prob", "bobot_2026", "laka_2026", "faktor", "aksi"]]
         st.download_button("Unduh daftar prioritas (CSV)", unduh.to_csv(index=False), width="stretch",
                            file_name=f"prioritas_jan2027_{nama_wil.lower().replace(' ', '_')}.csv", mime="text/csv")
@@ -472,7 +480,7 @@ with c2:
                     continue
                 chip.append(f'<span class="tg {"hot" if v - n >= 0.05 else ""}">{nama} {v:.0%} <span style="opacity:.6">(nas. {n:.0%})</span></span>')
             st.markdown(f'<div class="box"><b style="color:{TEKS}">Profil kejadian 12 bulan</b> · merah = di atas rata-rata nasional ≥ 5 poin<br>'
-                        f'{"".join(chip)}</div><div class="box"><b style="color:{TEKS}">Faktor pendorong model:</b> {html.escape(r["faktor"] or "-")}<br>'
+                        f'{"".join(chip)}</div><div class="box"><b style="color:{TEKS}">Faktor kondisi pendorong:</b> {html.escape(r["faktor"] or "-")}{" · riwayat laka 12 bulan juga menaikkan risiko" if r["riwayat_naik"] else ""}<br>'
                         f'<b style="color:{TEKS}">Saran action plan:</b> <span style="color:{KUNING}">{html.escape(r["aksi"])}</span></div>',
                         unsafe_allow_html=True)
         with kanan:
@@ -537,7 +545,14 @@ with c1:
                     f'<span class="d net">PR-AUC acak</span></div>'
                     f'<div class="k"><div class="l">BRIER SCORE</div><div class="v" style="font-size:1.5rem;color:{HIJAU}">{koma(KAL["brier_kalibrasi"], 3)}</div>'
                     f'<span class="d turun">dari {koma(KAL["brier_mentah"], 3)}</span></div></div>', unsafe_allow_html=True)
-        catatan("Split waktu: latih s.d. Nov 2025, uji Des 2025 – Nov 2026. Peluang dikalibrasi metode Platt dari prediksi out-of-fold data latih.")
+        bs = pd.DataFrame(metrik["bootstrap"]["tabel"]).set_index("model")
+        st.markdown(f'<div class="box">PR-AUC 95% CI (bootstrap per ruas): model <b style="color:{TEKS}">{koma(bs.loc[pemenang, "CI 2,5%"], 3)}–{koma(bs.loc[pemenang, "CI 97,5%"], 3)}</b>'
+                    f' · baseline {koma(bs.loc["baseline persistence", "CI 2,5%"], 3)}–{koma(bs.loc["baseline persistence", "CI 97,5%"], 3)}'
+                    f' · selisih <b class="pos">+{koma(bs.loc[pemenang, "selisih vs persistence"], 3)} '
+                    f'({koma(bs.loc[pemenang, "CI selisih 2,5%"], 3)}–{koma(bs.loc[pemenang, "CI selisih 97,5%"], 3)})</b></div>',
+                    unsafe_allow_html=True)
+        catatan("Split waktu: latih s.d. Nov 2025, uji Des 2025 – Nov 2026. <b style='color:#ffc93c'>Keterbatasan:</b> DATA DUMMY dengan sinyal yang ditanam; "
+                "metrik menunjukkan pipeline bekerja, bukan kinerja pada data nyata. Ketiga model setara (selisih PR-AUC 0,006).")
 with c2:
     with st.container(key="pnl_sens", height=TINGGI_E, border=False):
         kepala(9, "Evaluasi: uji sensitivitas definisi target", "semua skenario berujukan")

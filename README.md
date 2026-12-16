@@ -1,4 +1,4 @@
-Peta Titik Rawan Laka dan Tindak Lanjut Rekomendasi
+# UC-08 · Peta Titik Rawan Laka dan Tindak Lanjut Rekomendasi
 
 > **DATA DUMMY.** Seluruh data di repositori ini sintetis (dibangkitkan generator, seed 42).
 > Tidak ada data operasional, data pribadi, maupun kredensial. Angka kinerja model **tidak** mewakili kinerja pada data nyata.
@@ -7,18 +7,10 @@ Projek akhir mata kuliah **Sistem Kecerdasan Buatan**, Magister Sistem Informasi
 
 | Tautan | |
 |---|---|
-| Dashboard online | `https://<isi-setelah-deploy>.streamlit.app` |
+| Dashboard | dijalankan lokal dengan Streamlit (lihat *Menjalankan*); penerapan di server bukan syarat soal |
 | Notebook Google Colab | `https://colab.research.google.com/drive/<isi-link-colab>` |
 
 ![Pratinjau dashboard](docs/pratinjau_dashboard.png)
-
-## Kelompok
-
-| Nama |
-|---|
-| Aldi Maulana Kartawiria |
-| Narendra Wijayanto | 
-| Yohannes Baptista Indra Kurniadri | 
 
 ## Masalah dan tujuan
 
@@ -55,6 +47,7 @@ lalu memantau apakah rekomendasi tindak lanjut sudah dijalankan. Projek ini meng
 | Baseline mayoritas | 0,158 | 0,500 | 0,000 | 0,192 | 0,201 |
 
 - DBSCAN (eps 0,2 km, min_samples 50): **92 titik rawan**, noise 60%.
+- Interval kepercayaan 95% PR-AUC (bootstrap per ruas, 1.000 ulangan): Logistic Regression 0,424 – 0,515; persistence 0,269 – 0,349; selisih +0,163 (0,143 – 0,182). Ketiga model saling tumpang tindih (setara).
 - Kalibrasi menurunkan Brier score dari 0,184 menjadi 0,108.
 - Prediksi Januari 2027: **185 dari 750 ruas** berisiko tinggi (peluang ≥ ambang F1 dari validasi).
 - Uji sensitivitas: korelasi peringkat Spearman seluruh ruas ≥ 0,99 di semua skenario; 27 – 30 dari 30 ruas teratas tetap sama.
@@ -68,6 +61,7 @@ lalu memantau apakah rekomendasi tindak lanjut sudah dijalankan. Projek ini meng
 ├── data/                    data siap pakai dashboard (hasil ekspor notebook + 2 file referensi peta)
 ├── dataset/dataset_uc08.zip data mentah dummy: laka_irsms.csv dan tindak_lanjut.csv
 ├── notebook/                notebook Colab lengkap beserta hasil eksekusinya
+├── generator/               generator data dummy (seed 42) dan referensi wilayah publik
 └── docs/                    gambar pratinjau
 ```
 
@@ -85,12 +79,25 @@ unggah `dataset/dataset_uc08.zip` saat diminta (atau isi `DATA_URL` dengan tauta
 Di akhir notebook, `dashboard_data.zip` terunduh; isinya sama dengan folder `data/`
 (kecuali `kabkota.geojson` dan `ruas_kab.csv`, yang merupakan referensi peta tetap).
 
+**Membangkitkan ulang data dummy** (hasilnya identik byte per byte dengan `dataset_uc08.zip`):
+
+```bash
+cd generator
+python src/generate_data.py          # keluaran: generator/data/raw/*.csv
+python src/buat_geojson_dashboard.py # membuat data/kabkota.geojson dan data/ruas_kab.csv
+```
+
 ## Rujukan
 
 - Korlantas Polri (2016). *Pedoman Penentuan dan Pengkajian Lokasi Rawan Kecelakaan (Blackspot)*.
 - Departemen Pekerjaan Umum (2004). *Pd T-09-2004-B Penanganan Lokasi Rawan Kecelakaan Lalu Lintas*.
 - ISO 7870-2:2023. *Control charts – Part 2: Shewhart control charts*.
 - Batas wilayah kab/kota pada peta dashboard: [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) (MIT License), disederhanakan.
+
+## Pustaka pihak ketiga
+
+Python, pandas, NumPy, scikit-learn, SHAP, Streamlit, Altair, pydeck (deck.gl), dan Matplotlib, masing-masing dengan lisensi sumber terbukanya.
+Batas wilayah kab/kota dari cahyadsn/wilayah (MIT License).
 
 ## Keterbatasan
 
