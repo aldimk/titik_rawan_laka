@@ -1,0 +1,362 @@
+{
+  "catatan": "DATA DUMMY",
+  "model_terpilih": "logreg",
+  "fitur": {
+    "num": [
+      "laka_bulan_ini",
+      "laka_lag1",
+      "laka_lag2",
+      "laka_rata3",
+      "laka_rata6",
+      "laka_rata12",
+      "laka_tren12",
+      "md_per_laka_12b",
+      "porsi_malam_3b",
+      "porsi_malam_12b",
+      "porsi_pagi_3b",
+      "porsi_pagi_12b",
+      "porsi_gelap_3b",
+      "porsi_gelap_12b",
+      "porsi_hujan_3b",
+      "porsi_hujan_12b",
+      "porsi_motor_3b",
+      "porsi_motor_12b",
+      "porsi_angkutan_3b",
+      "porsi_angkutan_12b",
+      "porsi_pelanggaran_3b",
+      "porsi_pelanggaran_12b",
+      "porsi_berlubang_3b",
+      "porsi_berlubang_12b",
+      "rek_12b",
+      "fisik_selesai",
+      "program_selesai",
+      "bulan_sejak_fisik_selesai",
+      "bulan_sejak_program_selesai",
+      "lebaran_target",
+      "nataru_target",
+      "musim_hujan_target",
+      "porsi_dalam_klaster",
+      "jarak_ke_titik_rawan_km",
+      "punya_titik_rawan",
+      "bobot_bulan_ini",
+      "bobot_rata3",
+      "bobot_rata12"
+    ],
+    "cat": [
+      "nama_kanwil",
+      "status_jalan",
+      "fungsi_jalan",
+      "geometri_dominan",
+      "bulan_target"
+    ]
+  },
+  "target": {
+    "definisi": "total bobot korban (10·MD + 5·LB + 1·LR) ruas pada bulan berikutnya > BKA",
+    "C": 6.4778518518518515,
+    "BKA": 14.113339175308466,
+    "positif_latih": 0.14851851851851852,
+    "positif_uji": 0.15833333333333333
+  },
+  "test": [
+    {
+      "model": "baseline mayoritas",
+      "PR-AUC": 0.1583,
+      "ROC-AUC": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "F1": 0.0,
+      "precision@30 nasional": 0.1917,
+      "precision@5 per kanwil": 0.2011
+    },
+    {
+      "model": "baseline persistence",
+      "PR-AUC": 0.3096,
+      "ROC-AUC": 0.6824,
+      "precision": 0.327,
+      "recall": 0.3277,
+      "F1": 0.3274,
+      "precision@30 nasional": 0.4944,
+      "precision@5 per kanwil": 0.3034
+    },
+    {
+      "model": "logreg",
+      "PR-AUC": 0.4732,
+      "ROC-AUC": 0.7893,
+      "precision": 0.4132,
+      "recall": 0.5712,
+      "F1": 0.4795,
+      "precision@30 nasional": 0.6389,
+      "precision@5 per kanwil": 0.3879
+    },
+    {
+      "model": "rf",
+      "PR-AUC": 0.4669,
+      "ROC-AUC": 0.787,
+      "precision": 0.4227,
+      "recall": 0.5165,
+      "F1": 0.4649,
+      "precision@30 nasional": 0.6361,
+      "precision@5 per kanwil": 0.3897
+    },
+    {
+      "model": "hgb",
+      "PR-AUC": 0.4666,
+      "ROC-AUC": 0.7904,
+      "precision": 0.412,
+      "recall": 0.5768,
+      "F1": 0.4807,
+      "precision@30 nasional": 0.6389,
+      "precision@5 per kanwil": 0.3902
+    }
+  ],
+  "ambang": {
+    "logreg": 0.6071845581115933,
+    "rf": 0.5213806564522073,
+    "hgb": 0.5945483416803651
+  },
+  "cv": [
+    {
+      "model": "logreg",
+      "params": "{'C': 0.1}",
+      "cv_pr_auc": 0.4883,
+      "std": 0.04
+    },
+    {
+      "model": "logreg",
+      "params": "{'C': 1.0}",
+      "cv_pr_auc": 0.4858,
+      "std": 0.0402
+    },
+    {
+      "model": "logreg",
+      "params": "{'C': 10.0}",
+      "cv_pr_auc": 0.4854,
+      "std": 0.0403
+    },
+    {
+      "model": "rf",
+      "params": "{'max_features': 'sqrt', 'min_samples_leaf': 5}",
+      "cv_pr_auc": 0.4802,
+      "std": 0.0435
+    },
+    {
+      "model": "rf",
+      "params": "{'max_features': 'sqrt', 'min_samples_leaf': 20}",
+      "cv_pr_auc": 0.4844,
+      "std": 0.0468
+    },
+    {
+      "model": "rf",
+      "params": "{'max_features': 0.3, 'min_samples_leaf': 5}",
+      "cv_pr_auc": 0.4727,
+      "std": 0.0425
+    },
+    {
+      "model": "rf",
+      "params": "{'max_features': 0.3, 'min_samples_leaf': 20}",
+      "cv_pr_auc": 0.4851,
+      "std": 0.0475
+    },
+    {
+      "model": "hgb",
+      "params": "{'learning_rate': 0.05, 'max_leaf_nodes': 15}",
+      "cv_pr_auc": 0.4763,
+      "std": 0.043
+    },
+    {
+      "model": "hgb",
+      "params": "{'learning_rate': 0.05, 'max_leaf_nodes': 31}",
+      "cv_pr_auc": 0.4683,
+      "std": 0.0449
+    },
+    {
+      "model": "hgb",
+      "params": "{'learning_rate': 0.1, 'max_leaf_nodes': 15}",
+      "cv_pr_auc": 0.4668,
+      "std": 0.0493
+    },
+    {
+      "model": "hgb",
+      "params": "{'learning_rate': 0.1, 'max_leaf_nodes': 31}",
+      "cv_pr_auc": 0.4594,
+      "std": 0.0493
+    }
+  ],
+  "kalibrasi": {
+    "metode": "Platt: regresi logistik pada logit skor, dilatih dari prediksi out-of-fold data latih",
+    "A": 0.9269867637568556,
+    "B": -1.7460238065714913,
+    "ambang_peluang": 0.20712753852084956,
+    "brier_mentah": 0.18358111626583365,
+    "brier_kalibrasi": 0.10839244475289099,
+    "tabel": [
+      {
+        "kelompok": "0.00–0.05",
+        "jumlah": 1996,
+        "skor_mentah": 0.158,
+        "peluang_kalibrasi": 0.036,
+        "aktual": 0.035
+      },
+      {
+        "kelompok": "0.05–0.10",
+        "jumlah": 2857,
+        "skor_mentah": 0.291,
+        "peluang_kalibrasi": 0.072,
+        "aktual": 0.074
+      },
+      {
+        "kelompok": "0.10–0.20",
+        "jumlah": 2102,
+        "skor_mentah": 0.478,
+        "peluang_kalibrasi": 0.141,
+        "aktual": 0.148
+      },
+      {
+        "kelompok": "0.20–0.40",
+        "jumlah": 1266,
+        "skor_mentah": 0.697,
+        "peluang_kalibrasi": 0.28,
+        "aktual": 0.31
+      },
+      {
+        "kelompok": "0.40–0.60",
+        "jumlah": 458,
+        "skor_mentah": 0.856,
+        "peluang_kalibrasi": 0.481,
+        "aktual": 0.485
+      },
+      {
+        "kelompok": "0.60–0.80",
+        "jumlah": 192,
+        "skor_mentah": 0.938,
+        "peluang_kalibrasi": 0.689,
+        "aktual": 0.578
+      },
+      {
+        "kelompok": "0.80–1.00",
+        "jumlah": 129,
+        "skor_mentah": 0.983,
+        "peluang_kalibrasi": 0.884,
+        "aktual": 0.829
+      }
+    ]
+  },
+  "sensitivitas": {
+    "tabel": [
+      {
+        "pembobotan": "Korlantas 10/5/1 per korban (utama)",
+        "ambang": "BKA k = 2 (batas peringatan)",
+        "C": 6.478,
+        "nilai_ambang": 11.568,
+        "positif_uji": 0.211,
+        "label uji sama dgn utama": 0.948,
+        "PR-AUC": 0.539,
+        "PR-AUC / positif": 2.559,
+        "precision@30 nasional": 0.725,
+        "precision@5 per kanwil": 0.481,
+        "Top-30 sama": 27,
+        "Jaccard Top-30": 0.818,
+        "Spearman 750 ruas": 0.99
+      },
+      {
+        "pembobotan": "Korlantas 10/5/1 per korban (utama)",
+        "ambang": "BKA k = 3 (batas aksi)",
+        "C": 6.478,
+        "nilai_ambang": 14.113,
+        "positif_uji": 0.158,
+        "label uji sama dgn utama": 1.0,
+        "PR-AUC": 0.473,
+        "PR-AUC / positif": 2.989,
+        "precision@30 nasional": 0.639,
+        "precision@5 per kanwil": 0.388,
+        "Top-30 sama": 30,
+        "Jaccard Top-30": 1.0,
+        "Spearman 750 ruas": 1.0
+      },
+      {
+        "pembobotan": "Korlantas 10/5/1 per korban (utama)",
+        "ambang": "UCL Pd T-09-2004-B (m = 1 km)",
+        "C": 6.478,
+        "nilai_ambang": 14.363,
+        "positif_uji": 0.158,
+        "label uji sama dgn utama": 1.0,
+        "PR-AUC": 0.473,
+        "PR-AUC / positif": 2.989,
+        "precision@30 nasional": 0.639,
+        "precision@5 per kanwil": 0.388,
+        "Top-30 sama": 30,
+        "Jaccard Top-30": 1.0,
+        "Spearman 750 ruas": 1.0
+      },
+      {
+        "pembobotan": "Korlantas 10/5/1 per kejadian (korban terparah)",
+        "ambang": "BKA k = 3 (batas aksi)",
+        "C": 5.529,
+        "nilai_ambang": 12.584,
+        "positif_uji": 0.14,
+        "label uji sama dgn utama": 0.97,
+        "PR-AUC": 0.49,
+        "PR-AUC / positif": 3.486,
+        "precision@30 nasional": 0.647,
+        "precision@5 per kanwil": 0.377,
+        "Top-30 sama": 27,
+        "Jaccard Top-30": 0.818,
+        "Spearman 750 ruas": 0.992
+      },
+      {
+        "pembobotan": "Korlantas 10/5/1 per kejadian (korban terparah)",
+        "ambang": "UCL Pd T-09-2004-B (m = 1 km)",
+        "C": 5.529,
+        "nilai_ambang": 12.916,
+        "positif_uji": 0.14,
+        "label uji sama dgn utama": 0.97,
+        "PR-AUC": 0.49,
+        "PR-AUC / positif": 3.486,
+        "precision@30 nasional": 0.647,
+        "precision@5 per kanwil": 0.377,
+        "Top-30 sama": 27,
+        "Jaccard Top-30": 0.818,
+        "Spearman 750 ruas": 0.992
+      },
+      {
+        "pembobotan": "AEK Bina Marga 12/3/3 per korban",
+        "ambang": "BKA k = 3 (batas aksi)",
+        "C": 9.097,
+        "nilai_ambang": 18.145,
+        "positif_uji": 0.152,
+        "label uji sama dgn utama": 0.949,
+        "PR-AUC": 0.514,
+        "PR-AUC / positif": 3.375,
+        "precision@30 nasional": 0.675,
+        "precision@5 per kanwil": 0.405,
+        "Top-30 sama": 28,
+        "Jaccard Top-30": 0.875,
+        "Spearman 750 ruas": 0.991
+      },
+      {
+        "pembobotan": "AEK Bina Marga 12/3/3 per korban",
+        "ambang": "UCL Pd T-09-2004-B (m = 1 km)",
+        "C": 9.097,
+        "nilai_ambang": 18.195,
+        "positif_uji": 0.152,
+        "label uji sama dgn utama": 0.949,
+        "PR-AUC": 0.514,
+        "PR-AUC / positif": 3.375,
+        "precision@30 nasional": 0.675,
+        "precision@5 per kanwil": 0.405,
+        "Top-30 sama": 28,
+        "Jaccard Top-30": 0.875,
+        "Spearman 750 ruas": 0.991
+      }
+    ]
+  },
+  "klaster": {
+    "eps_km": 0.2,
+    "min_samples": 50,
+    "n_klaster": 92,
+    "porsi_noise": 0.599944111637005,
+    "silhouette_dbscan": 0.9868591347867015,
+    "silhouette_kmeans": 0.6309790096994509
+  },
+  "tanggal_tarik_data": "2026-12-31"
+}

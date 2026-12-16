@@ -1,0 +1,213 @@
+fitur,nilai,model,jenis
+nama_kanwil_WILAYAH KEPULAUAN RIAU,-0.2698087703827102,logreg,koefisien
+nama_kanwil_WILAYAH SULAWESI TENGGARA,-0.23298695761103294,logreg,koefisien
+nama_kanwil_WILAYAH SULAWESI UTARA,-0.21443381942046255,logreg,koefisien
+nama_kanwil_WILAYAH JAMBI,-0.19298542013273842,logreg,koefisien
+geometri_dominan_LURUS,-0.1871239739556688,logreg,koefisien
+status_jalan_KOTA,-0.18048862279863156,logreg,koefisien
+fungsi_jalan_LOKAL,-0.1800681259000842,logreg,koefisien
+laka_tren12,-0.1484019285810386,logreg,koefisien
+bobot_rata12,-0.14448390625570054,logreg,koefisien
+fisik_selesai,-0.1340832914167099,logreg,koefisien
+nama_kanwil_WILAYAH ACEH,-0.13404691938045601,logreg,koefisien
+nama_kanwil_WILAYAH SUMATERA SELATAN,-0.13362255794914954,logreg,koefisien
+porsi_dalam_klaster,-0.1250414237446574,logreg,koefisien
+bobot_rata3,-0.1217062956370827,logreg,koefisien
+missingindicator_porsi_hujan_12b,-0.10991133598272937,logreg,koefisien
+nama_kanwil_WILAYAH KALIMANTAN TIMUR,-0.10562046441433168,logreg,koefisien
+nama_kanwil_WILAYAH SULAWESI TENGAH,-0.10023311161260419,logreg,koefisien
+missingindicator_porsi_hujan_3b,-0.09295892961323654,logreg,koefisien
+nama_kanwil_WILAYAH NUSA TENGGARA BARAT,-0.08393245248295808,logreg,koefisien
+bulan_target_1,-0.07528275467541592,logreg,koefisien
+fungsi_jalan_KOLEKTOR,-0.07475876389300665,logreg,koefisien
+nama_kanwil_WILAYAH JAWA TIMUR,-0.07050159493555787,logreg,koefisien
+nama_kanwil_WILAYAH BANTEN,-0.0595960385775925,logreg,koefisien
+missingindicator_porsi_motor_12b,-0.05891597460957621,logreg,koefisien
+missingindicator_porsi_angkutan_12b,-0.05891597460957621,logreg,koefisien
+nama_kanwil_WILAYAH JAWA TENGAH,-0.048443343713316274,logreg,koefisien
+nama_kanwil_WILAYAH SUMATERA UTARA,-0.046680886507834654,logreg,koefisien
+bulan_target_9,-0.03940210925209867,logreg,koefisien
+porsi_pelanggaran_3b,-0.03142317104289571,logreg,koefisien
+missingindicator_porsi_pelanggaran_3b,-0.030244532843444173,logreg,koefisien
+missingindicator_porsi_berlubang_3b,-0.030244532843444173,logreg,koefisien
+bulan_target_8,-0.02947146081732648,logreg,koefisien
+bulan_target_10,-0.027279587715022584,logreg,koefisien
+bulan_target_3,-0.024825801326928767,logreg,koefisien
+porsi_pagi_3b,-0.023763629935931344,logreg,koefisien
+porsi_pagi_12b,-0.017227211350606064,logreg,koefisien
+jarak_ke_titik_rawan_km,-0.010341543392009418,logreg,koefisien
+porsi_motor_3b,-0.00894361399825144,logreg,koefisien
+missingindicator_porsi_berlubang_12b,-0.007400154551042761,logreg,koefisien
+missingindicator_porsi_malam_12b,-0.007400154551042761,logreg,koefisien
+missingindicator_porsi_gelap_12b,-0.007400154551042761,logreg,koefisien
+missingindicator_porsi_pagi_12b,-0.007400154551042761,logreg,koefisien
+missingindicator_porsi_pelanggaran_12b,-0.007400154551042761,logreg,koefisien
+porsi_malam_3b,-0.006474273519934005,logreg,koefisien
+nama_kanwil_WILAYAH KALIMANTAN SELATAN,-0.004342948509191697,logreg,koefisien
+rek_12b,-0.004206991486981183,logreg,koefisien
+missingindicator_porsi_motor_3b,-0.0027153562790685286,logreg,koefisien
+missingindicator_porsi_angkutan_3b,-0.0027153562790685286,logreg,koefisien
+porsi_hujan_12b,-0.0018422089259913438,logreg,koefisien
+porsi_angkutan_3b,-0.0013242224824233093,logreg,koefisien
+porsi_malam_12b,-0.0003159913064268891,logreg,koefisien
+program_selesai,0.002824844905390228,logreg,koefisien
+porsi_hujan_3b,0.004147768621151602,logreg,koefisien
+nama_kanwil_WILAYAH BENGKULU,0.007474090478327615,logreg,koefisien
+bulan_target_4,0.007739585742334512,logreg,koefisien
+md_per_laka_12b,0.009775516514708319,logreg,koefisien
+porsi_berlubang_3b,0.009934771537173592,logreg,koefisien
+bulan_target_11,0.016179640261289437,logreg,koefisien
+missingindicator_porsi_gelap_3b,0.01700279868788344,logreg,koefisien
+bulan_target_6,0.019732098036120353,logreg,koefisien
+status_jalan_PROVINSI,0.020724883147878036,logreg,koefisien
+nama_kanwil_WILAYAH BALI,0.02103013254902511,logreg,koefisien
+nama_kanwil_WILAYAH SUMATERA BARAT,0.024417189772640607,logreg,koefisien
+bulan_target_12,0.02795232297908191,logreg,koefisien
+porsi_gelap_3b,0.0281227704186121,logreg,koefisien
+bulan_target_7,0.02914639300998616,logreg,koefisien
+laka_lag2,0.03409475420516287,logreg,koefisien
+bobot_bulan_ini,0.035424967968948645,logreg,koefisien
+status_jalan_KABUPATEN,0.035469058118653016,logreg,koefisien
+nama_kanwil_WILAYAH DKI JAKARTA,0.04131137764389813,logreg,koefisien
+nama_kanwil_WILAYAH RIAU,0.042008953417876777,logreg,koefisien
+bulan_target_5,0.043169661309279905,logreg,koefisien
+geometri_dominan_TIKUNGAN,0.049152617596907956,logreg,koefisien
+missingindicator_porsi_pagi_3b,0.0516579198004548,logreg,koefisien
+missingindicator_porsi_malam_3b,0.0516579198004548,logreg,koefisien
+bulan_target_2,0.05235973694609317,logreg,koefisien
+bulan_sejak_fisik_selesai,0.054926388608197436,logreg,koefisien
+nama_kanwil_WILAYAH PAPUA,0.058137855586392485,logreg,koefisien
+porsi_berlubang_12b,0.0673569197612217,logreg,koefisien
+laka_bulan_ini,0.06740188619480963,logreg,koefisien
+geometri_dominan_PERSIMPANGAN,0.06898997033069205,logreg,koefisien
+geometri_dominan_TANJAKAN/TURUNAN,0.06899911052546695,logreg,koefisien
+bulan_sejak_program_selesai,0.06973532068364799,logreg,koefisien
+laka_rata3,0.07731197100583759,logreg,koefisien
+porsi_angkutan_12b,0.0860516671686889,logreg,koefisien
+porsi_pelanggaran_12b,0.0898837983204963,logreg,koefisien
+laka_lag1,0.09053451842911574,logreg,koefisien
+porsi_motor_12b,0.09134874764952113,logreg,koefisien
+nama_kanwil_WILAYAH MALUKU,0.09906856566574053,logreg,koefisien
+nataru_target,0.10112996568889866,logreg,koefisien
+nama_kanwil_WILAYAH JAWA BARAT,0.11608341131347141,logreg,koefisien
+nama_kanwil_WILAYAH LAMPUNG,0.11655563972050861,logreg,koefisien
+nama_kanwil_WILAYAH KALIMANTAN BARAT,0.11724679513961143,logreg,koefisien
+status_jalan_NASIONAL,0.12431240602949038,logreg,koefisien
+nama_kanwil_WILAYAH DI YOGYAKARTA,0.1248737032785787,logreg,koefisien
+nama_kanwil_WILAYAH SULAWESI SELATAN,0.1309375821903929,logreg,koefisien
+lebaran_target,0.1653908006098419,logreg,koefisien
+nama_kanwil_WILAYAH KALIMANTAN TENGAH,0.17847995815945297,logreg,koefisien
+porsi_gelap_12b,0.187242079201077,logreg,koefisien
+nama_kanwil_WILAYAH NUSA TENGGARA TIMUR,0.21302700104509162,logreg,koefisien
+musim_hujan_target,0.24324992208231336,logreg,koefisien
+fungsi_jalan_ARTERI,0.25484461429048316,logreg,koefisien
+laka_rata6,0.31502432913297873,logreg,koefisien
+nama_kanwil_WILAYAH KEPULAUAN BANGKA BELITUNG,0.40660075416632274,logreg,koefisien
+punya_titik_rawan,0.4414155553242832,logreg,koefisien
+laka_rata12,0.4742699903322325,logreg,koefisien
+laka_rata12,0.5704470913799589,hgb,rata-rata |SHAP|
+musim_hujan_target,0.17209844697556298,hgb,rata-rata |SHAP|
+porsi_dalam_klaster,0.10933771230315148,hgb,rata-rata |SHAP|
+porsi_gelap_12b,0.08111349394257208,hgb,rata-rata |SHAP|
+fungsi_jalan_ARTERI,0.07769951759976576,hgb,rata-rata |SHAP|
+jarak_ke_titik_rawan_km,0.05021055353007242,hgb,rata-rata |SHAP|
+porsi_angkutan_12b,0.047970524643604476,hgb,rata-rata |SHAP|
+geometri_dominan_LURUS,0.04724738187900578,hgb,rata-rata |SHAP|
+bobot_rata12,0.04706115547574777,hgb,rata-rata |SHAP|
+lebaran_target,0.040863302036207576,hgb,rata-rata |SHAP|
+nataru_target,0.03709672251302989,hgb,rata-rata |SHAP|
+laka_rata6,0.033222205289419354,hgb,rata-rata |SHAP|
+porsi_malam_12b,0.029293450836016886,hgb,rata-rata |SHAP|
+status_jalan_NASIONAL,0.026415661259248036,hgb,rata-rata |SHAP|
+bulan_sejak_program_selesai,0.024377724378144963,hgb,rata-rata |SHAP|
+laka_rata3,0.02361504893643949,hgb,rata-rata |SHAP|
+porsi_pelanggaran_12b,0.02066687046287802,hgb,rata-rata |SHAP|
+porsi_pagi_12b,0.018526384272547877,hgb,rata-rata |SHAP|
+porsi_berlubang_12b,0.01759271431699051,hgb,rata-rata |SHAP|
+porsi_gelap_3b,0.013691959816108767,hgb,rata-rata |SHAP|
+porsi_pagi_3b,0.012891862897094155,hgb,rata-rata |SHAP|
+bulan_target_4,0.011511612396865585,hgb,rata-rata |SHAP|
+porsi_motor_12b,0.01042721948467862,hgb,rata-rata |SHAP|
+laka_tren12,0.009857551953382431,hgb,rata-rata |SHAP|
+md_per_laka_12b,0.008963219485350055,hgb,rata-rata |SHAP|
+bulan_target_9,0.008744221070419826,hgb,rata-rata |SHAP|
+porsi_hujan_3b,0.007903051254054452,hgb,rata-rata |SHAP|
+porsi_hujan_12b,0.007480885122580666,hgb,rata-rata |SHAP|
+fungsi_jalan_LOKAL,0.00729639096927045,hgb,rata-rata |SHAP|
+bobot_rata3,0.006551102783812078,hgb,rata-rata |SHAP|
+status_jalan_KOTA,0.005914114006227774,hgb,rata-rata |SHAP|
+fisik_selesai,0.00579833229863342,hgb,rata-rata |SHAP|
+porsi_pelanggaran_3b,0.0055858445776405105,hgb,rata-rata |SHAP|
+laka_bulan_ini,0.005511205290588962,hgb,rata-rata |SHAP|
+bobot_bulan_ini,0.0054337731657108255,hgb,rata-rata |SHAP|
+porsi_berlubang_3b,0.004981657285907663,hgb,rata-rata |SHAP|
+geometri_dominan_TIKUNGAN,0.004319637726480459,hgb,rata-rata |SHAP|
+porsi_motor_3b,0.004053863043423984,hgb,rata-rata |SHAP|
+porsi_malam_3b,0.0033500596631179046,hgb,rata-rata |SHAP|
+bulan_sejak_fisik_selesai,0.0030417841860801366,hgb,rata-rata |SHAP|
+laka_lag2,0.0028738745468839767,hgb,rata-rata |SHAP|
+rek_12b,0.0023961937660707034,hgb,rata-rata |SHAP|
+laka_lag1,0.002323986112456365,hgb,rata-rata |SHAP|
+missingindicator_porsi_malam_3b,0.00219328504661547,hgb,rata-rata |SHAP|
+bulan_target_7,0.0015484831188342211,hgb,rata-rata |SHAP|
+bulan_target_8,0.0013738410029765877,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH MALUKU,0.0011198992719667952,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH KEPULAUAN BANGKA BELITUNG,0.0010103744994608944,hgb,rata-rata |SHAP|
+bulan_target_3,0.0009992989106987395,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH JAWA TENGAH,0.0009266481705006501,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SULAWESI TENGGARA,0.0009079884341216261,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH KEPULAUAN RIAU,0.0007085431666203225,hgb,rata-rata |SHAP|
+geometri_dominan_PERSIMPANGAN,0.0006894299225632817,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SUMATERA UTARA,0.0006843309123364086,hgb,rata-rata |SHAP|
+bulan_target_10,0.0006751515475625191,hgb,rata-rata |SHAP|
+bulan_target_2,0.0006656919279295495,hgb,rata-rata |SHAP|
+status_jalan_KABUPATEN,0.0004975355104739271,hgb,rata-rata |SHAP|
+geometri_dominan_TANJAKAN/TURUNAN,0.00046643391667158183,hgb,rata-rata |SHAP|
+bulan_target_1,0.0004187154198290201,hgb,rata-rata |SHAP|
+bulan_target_6,0.00040602346071676615,hgb,rata-rata |SHAP|
+missingindicator_porsi_hujan_3b,0.0003415132361637772,hgb,rata-rata |SHAP|
+porsi_angkutan_3b,0.0002800470667575304,hgb,rata-rata |SHAP|
+bulan_target_11,0.00020038921292156507,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH BANTEN,0.00019890855876481407,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH LAMPUNG,0.00018483087619756636,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH KALIMANTAN SELATAN,0.00016993836371090258,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SULAWESI UTARA,0.00016985101473169945,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SUMATERA BARAT,9.407521741748408e-05,hgb,rata-rata |SHAP|
+missingindicator_porsi_pagi_12b,0.0,hgb,rata-rata |SHAP|
+punya_titik_rawan,0.0,hgb,rata-rata |SHAP|
+program_selesai,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_pagi_3b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_malam_12b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_angkutan_12b,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH NUSA TENGGARA TIMUR,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH NUSA TENGGARA BARAT,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH KALIMANTAN TIMUR,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH KALIMANTAN TENGAH,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH JAWA BARAT,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH JAMBI,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH JAWA TIMUR,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH KALIMANTAN BARAT,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH DKI JAKARTA,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH DI YOGYAKARTA,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_berlubang_3b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_pelanggaran_12b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_berlubang_12b,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH ACEH,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH BALI,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH BENGKULU,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_hujan_12b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_angkutan_3b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_motor_12b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_motor_3b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_gelap_3b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_gelap_12b,0.0,hgb,rata-rata |SHAP|
+missingindicator_porsi_pelanggaran_3b,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SUMATERA SELATAN,0.0,hgb,rata-rata |SHAP|
+fungsi_jalan_KOLEKTOR,0.0,hgb,rata-rata |SHAP|
+status_jalan_PROVINSI,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH RIAU,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH PAPUA,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SULAWESI TENGAH,0.0,hgb,rata-rata |SHAP|
+nama_kanwil_WILAYAH SULAWESI SELATAN,0.0,hgb,rata-rata |SHAP|
+bulan_target_5,0.0,hgb,rata-rata |SHAP|
+bulan_target_12,0.0,hgb,rata-rata |SHAP|
