@@ -1,6 +1,6 @@
 # UC-08 · Peta Titik Rawan Laka dan Tindak Lanjut Rekomendasi
 
-> **DATA DUMMY.** Seluruh data di repositori ini sintetis (dibangkitkan generator, seed 42) dengan format menyerupai IRSMS.
+> **DATA DUMMY.** Seluruh data di repositori ini sintetis (dibangkitkan generator, seed 42).
 > Tidak ada data operasional, data pribadi, maupun kredensial. Angka kinerja model **tidak** mewakili kinerja pada data nyata.
 
 Projek akhir mata kuliah **Sistem Kecerdasan Buatan**, Magister Sistem Informasi, Telkom University.
@@ -14,11 +14,11 @@ Projek akhir mata kuliah **Sistem Kecerdasan Buatan**, Magister Sistem Informasi
 
 ## Kelompok
 
-| Nama | Peran |
-|---|---|
-| Indra | (a) Data dan notebook Colab |
-| Aldi Maulana Kartawiria | (b) Repositori, README, deploy dashboard |
-| Narendra | (c) Slide, penyuntingan laporan, video |
+| Nama |
+|---|
+| Aldi Maulana Kartawiria |
+| Narendra Wijayanto | 
+| Yohannes Baptista Indra Kurniadri | 
 
 ## Masalah dan tujuan
 
@@ -90,10 +90,6 @@ Di akhir notebook, `dashboard_data.zip` terunduh; isinya sama dengan folder `dat
 - Korlantas Polri (2016). *Pedoman Penentuan dan Pengkajian Lokasi Rawan Kecelakaan (Blackspot)*.
 - Departemen Pekerjaan Umum (2004). *Pd T-09-2004-B Penanganan Lokasi Rawan Kecelakaan Lalu Lintas*.
 - ISO 7870-2:2023. *Control charts – Part 2: Shewhart control charts*.
-- Ester, M., Kriegel, H.-P., Sander, J., & Xu, X. (1996). A density-based algorithm for discovering clusters in large spatial databases with noise. *KDD-96*.
-- Platt, J. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods.
-- Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *NeurIPS*.
-- Pedregosa, F. et al. (2011). Scikit-learn: Machine learning in Python. *JMLR*, 12.
 - Batas wilayah kab/kota pada peta dashboard: [cahyadsn/wilayah](https://github.com/cahyadsn/wilayah) (MIT License), disederhanakan.
 
 ## Keterbatasan
@@ -103,8 +99,3 @@ Di akhir notebook, `dashboard_data.zip` terunduh; isinya sama dengan folder `dat
 - Faktor pendorong adalah asosiasi statistik model, bukan bukti sebab-akibat.
 - Volume lalu lintas harian (LHR) tidak tersedia, sehingga risiko diukur sebagai beban korban absolut.
 - Bobot korban mengadaptasi pedoman Korlantas (MD 10, LB 5, LR 1) dan dihitung per korban.
-
-## Pernyataan penggunaan AI
-
-Kelompok menggunakan asisten AI untuk membantu penulisan kode, perancangan dashboard, dan penyusunan dokumen.
-Semua keputusan pada akhirnya ada pada kelompok.
