@@ -1,4 +1,4 @@
-# UC-08 · Peta Titik Rawan Laka dan Tindak Lanjut Rekomendasi
+Peta Titik Rawan Laka dan Tindak Lanjut Rekomendasi
 
 > **DATA DUMMY.** Seluruh data di repositori ini sintetis (dibangkitkan generator, seed 42).
 > Tidak ada data operasional, data pribadi, maupun kredensial. Angka kinerja model **tidak** mewakili kinerja pada data nyata.
